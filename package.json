@@ -1,0 +1,12 @@
+{
+  "name": "smartcentre",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SMART CENTRE — новий сайт: авто з США та Європи під ключ і в наявності в Києві",
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "serve": "python3 -m http.server 8080 --directory docs",
+    "sync": "python3 build/sync.py && node build/build.mjs"
+  }
+}
