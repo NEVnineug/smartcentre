@@ -379,6 +379,10 @@ function layout({ rel, title, description, body, active = '', ogImage, jsonld = 
   const canonicalPath = rel.replace(/index\.html$/, '');
   const canonical = `${site.url}/${canonicalPath}`;
   const og = ogImage ? `${site.url}/${ogImage}` : `${site.url}/assets/img/lot.webp`;
+  // On the 404 page asset URLs depend on a runtime <base>; writing them from script
+  // keeps the browser's preload scanner from fetching them against the wrong path.
+  const late = (html) =>
+    rel === '404.html' ? `<script>document.write(${JSON.stringify(html).replace(/<\//g, '<\\/')});</script>` : html;
   return `<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -397,12 +401,12 @@ ${rel === '404.html' ? `<script>document.write('<base href="' + (/^\\/smartcentr
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${og}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${pre}assets/img/favicon.ico" sizes="any">
+${late(`<link rel="icon" href="${pre}assets/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="${pre}assets/img/favicon-32x32.png">
 <link rel="apple-touch-icon" href="${pre}assets/img/apple-touch-icon.png">
 <link rel="preload" href="${pre}assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${pre}assets/fonts/roboto-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${pre}assets/css/main.min.css?v=${V}">
+<link rel="stylesheet" href="${pre}assets/css/main.min.css?v=${V}">`)}
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>
 <body class="${bodyClass}" data-lead-endpoint="${esc(site.leadEndpoint)}" data-email="${site.email}">
@@ -414,7 +418,7 @@ ${body}
 ${footer(pre)}
 ${leadModal(pre)}
 ${mobileBar(pre, car)}
-<script src="${pre}assets/js/main.js?v=${V}" defer></script>
+${late(`<script src="${pre}assets/js/main.js?v=${V}" defer></script>`)}
 </body>
 </html>`;
 }
