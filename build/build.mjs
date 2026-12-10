@@ -384,6 +384,7 @@ function layout({ rel, title, description, body, active = '', ogImage, jsonld = 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${rel === '404.html' ? `<script>document.write('<base href="' + (/^\\/smartcentre(\\/|$)/.test(location.pathname) ? '/smartcentre/' : '${site.basePath}') + '">');</script>` : ''}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
@@ -1145,7 +1146,9 @@ function privacyPage() {
 }
 
 function notFound() {
-  const pre = site.basePath;
+  // 404 віддається з будь-якої адреси, тому відносні шляхи рахуються від <base>,
+  // який визначається на льоту: корінь домену або підпапка GitHub Pages.
+  const pre = '';
   const body = `
 <section class="nf">
   <div class="container nf__in">
@@ -1158,7 +1161,7 @@ function notFound() {
     </div>
   </div>
 </section>`;
-  return layout({ rel: '404.html', title: 'Сторінку не знайдено | SMART CENTRE', description: 'Сторінку не знайдено.', body, pre, bodyClass: 'page-404' });
+  return layout({ rel: '404.html', title: 'Сторінку не знайдено | SMART CENTRE', description: 'Сторінку не знайдено.', body, pre, bodyClass: 'page-404 page-noindex' });
 }
 
 /* ---------- run ---------- */
