@@ -56,7 +56,7 @@ function header(pre, active) {
   return `
 <a class="skip" href="#main">Перейти до змісту</a>
 <header class="hdr" data-header>
-  <div class="container hdr__in">
+  <div class="container"><div class="hdr__in">
     ${logo(pre, 'hdr__logo')}
     <nav class="hdr__nav" id="site-nav" aria-label="Головне меню">
       <ul class="hdr__links">${links}</ul>
@@ -71,7 +71,7 @@ function header(pre, active) {
       <button class="btn btn--primary btn--sm hdr__cta" type="button" data-lead data-lead-title="Підібрати авто" data-lead-context="Шапка: підібрати авто">Підібрати авто</button>
       <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger><span class="sr">Меню</span>${ic('menu', 'i-open')}${ic('close', 'i-close')}</button>
     </div>
-  </div>
+  </div></div>
 </header>`;
 }
 
@@ -80,6 +80,9 @@ const socials = () => `
   <a href="${site.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${ic('instagram')}</a>
   <a href="${site.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${ic('facebook')}</a>`;
 
+const MARK = '<path pathLength="1" d="M378.2 7.6v86.4H209.4l-20.3 18.5-74.3 67.9H0V94h94.6l92.5-86.4z"/><path pathLength="1" d="M378.2 126.1v54.3H179.6l59.4-54.3z"/>';
+const mark = (cls = '') => `<svg class="mark ${cls}" viewBox="-4 3 387 182" aria-hidden="true" focusable="false">${MARK}</svg>`;
+
 function footer(pre) {
   return `
 <footer class="ftr">
@@ -87,8 +90,8 @@ function footer(pre) {
     <div class="ftr__cta">
       <p class="ftr__claim">Обирай. Купуй. <span>Керуй.</span></p>
       <div class="ftr__cta-actions">
-        <a class="btn btn--primary" href="${site.phoneHref}" data-track="call">${ic('phone')}${site.phone}</a>
-        <button class="btn btn--ghost" type="button" data-lead data-lead-title="Отримати консультацію" data-lead-context="Футер: консультація">Замовити дзвінок</button>
+        <a class="btn btn--primary btn--lg" href="${site.phoneHref}" data-track="call">${ic('phone')}${site.phone}</a>
+        <button class="btn btn--ghost btn--lg" type="button" data-lead data-lead-title="Отримати консультацію" data-lead-context="Футер: консультація">Замовити дзвінок</button>
       </div>
     </div>
     <div class="ftr__grid">
@@ -124,6 +127,7 @@ function footer(pre) {
       <p>© ${year} SMART CENTRE. Легкові та комерційні автомобілі.</p>
       <a href="${pre}polityka-konfidentsiynosti/">Політика конфіденційності</a>
     </div>
+    <svg class="ftr__word" viewBox="0 0 1000 104" aria-hidden="true" focusable="false"><text x="500" y="100" text-anchor="middle" textLength="996" lengthAdjust="spacingAndGlyphs" fill="url(#g-fade)">SMART CENTRE</text></svg>
   </div>
 </footer>`;
 }
@@ -203,11 +207,11 @@ function mobileBar(pre, car) {
 }
 
 function carCard(c, pre, { eager = false, h = 'h3' } = {}) {
-  return `<article class="card" data-car-card data-id="${c.id}" data-make="${esc(c.make)}" data-price="${c.price}" data-year="${c.year}" data-mileage="${c.mileage}" data-fuel="${esc(c.fuel)}" data-trans="${esc(c.transmission)}" data-drive="${esc(c.drive)}" data-q="${esc((c.title + ' ' + c.year).toLowerCase())}">
+  return `<article class="card" data-car-card data-spot data-id="${c.id}" data-make="${esc(c.make)}" data-price="${c.price}" data-year="${c.year}" data-mileage="${c.mileage}" data-fuel="${esc(c.fuel)}" data-trans="${esc(c.transmission)}" data-drive="${esc(c.drive)}" data-q="${esc((c.title + ' ' + c.year).toLowerCase())}">
   <a class="card__link" href="${carUrl(pre, c)}">
-    <div class="card__media">
+    <div class="card__media"${c.photos > 1 ? ` data-alt="${photo(pre, c, 1, 's')}"` : ''}>
       <img src="${photo(pre, c, 0, 's')}" alt="${esc(carName(c))} ${c.year} — фото" width="560" height="373" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
-      <span class="card__count">${ic('camera')}${c.photos}</span>
+      <div class="card__badges"><span class="card__year">${c.year}</span><span class="card__count">${ic('camera')}${c.photos}</span></div>
     </div>
     <div class="card__body">
       <${h} class="card__title">${esc(c.title)}</${h}>
@@ -223,13 +227,15 @@ function carCard(c, pre, { eager = false, h = 'h3' } = {}) {
 
 function telegramBlock(pre) {
   return `<section class="tg" aria-labelledby="tg-title">
-  <div class="container tg__in" data-reveal>
-    <div class="tg__copy">
-      <p class="kicker">Наш Telegram-канал</p>
-      <h2 class="h2" id="tg-title">Найактуальніші оновлення — першими</h2>
-      <ul class="tg__tags"><li>Нові надходження</li><li>Авто в дорозі</li><li>Акції</li><li>Лот на годину</li></ul>
+  <div class="container">
+    <div class="tg__in" data-reveal>
+      <div class="tg__copy">
+        <p class="kicker">Наш Telegram-канал</p>
+        <h2 class="h2" id="tg-title">Найактуальніші оновлення — <em>першими</em></h2>
+        <ul class="tg__tags"><li>Нові надходження</li><li>Авто в дорозі</li><li>Акції</li><li>Лот на годину</li></ul>
+      </div>
+      <a class="tg__btn" href="${site.telegram}" target="_blank" rel="noopener">${ic('telegram')}<span>SOLD OUT<small>t.me/smartsoldout</small></span>${ic('arrow')}</a>
     </div>
-    <a class="tg__btn" href="${site.telegram}" target="_blank" rel="noopener">${ic('telegram')}<span>SOLD OUT<small>t.me/smartsoldout</small></span>${ic('arrow')}</a>
   </div>
 </section>`;
 }
@@ -241,7 +247,7 @@ function faqBlock(items, { title = 'Часті запитання', pre }) {
       <p class="kicker kicker--dark">FAQ</p>
       <h2 class="h2" id="faq-title">${title}</h2>
       <p class="lead-p">Не знайшли відповідь? Зателефонуйте — розповімо про будь-яке авто та всі етапи покупки.</p>
-      <a class="btn btn--dark" href="${site.phoneHref}" data-track="call">${ic('phone')}${site.phone}</a>
+      <a class="btn btn--dark btn--lg" href="${site.phoneHref}" data-track="call">${ic('phone')}${site.phone}</a>
     </div>
     <div class="faq__list" data-reveal>
       ${items.map((f) => `<details class="acc"><summary><span>${esc(f.q)}</span>${ic('plus')}</summary><div class="acc__body"><p>${esc(f.a)}</p></div></details>`).join('')}
@@ -250,20 +256,26 @@ function faqBlock(items, { title = 'Часті запитання', pre }) {
 </section>`;
 }
 
+const phaseImg = ['Евакуатори SMART CENTRE на майданчику', 'Автовоз з авто на доставку', 'Салон авто — сів і поїхав'];
 function processBlock(pre, { id = 'process', cta = true } = {}) {
   let n = 0;
   return `<section class="sec sec--paper process" id="${id}" aria-labelledby="${id}-title">
   <div class="container">
-    <div class="sec__head" data-reveal>
-      <p class="kicker kicker--dark">Під ключ · 9 етапів</p>
-      <h2 class="h2" id="${id}-title">Від підбору до ключів у ваших руках</h2>
+    <div class="sec__head sec__head--row" data-reveal>
+      <div>
+        <p class="kicker kicker--dark">Під ключ · 9 етапів</p>
+        <h2 class="h2" id="${id}-title">Від підбору до ключів <em>у ваших руках</em></h2>
+      </div>
       <p class="lead-p">Ми відшліфували послуги до дрібниць і беремо на себе кожен етап. Вам лишається обрати авто — і сісти за кермо.</p>
     </div>
     <ol class="phases">
       ${phases
         .map(
-          (p, pi) => `<li class="phase" data-reveal style="--d:${pi * 90}ms">
-        <div class="phase__head"><span class="phase__word">${p.word}</span><span class="phase__title">${p.title}</span></div>
+          (p, pi) => `<li class="phase" data-reveal style="--d:${pi * 110}ms">
+        <div class="phase__media">
+          <img src="${pre}assets/img/phase-${pi + 1}.webp" alt="${phaseImg[pi]}" width="480" height="430" loading="lazy" decoding="async">
+          <div class="phase__head"><span class="phase__word">${p.word}</span><span class="phase__title">${p.title}</span></div>
+        </div>
         <ol class="phase__steps">
           ${p.steps.map((s) => `<li class="step"><span class="step__n">${String(++n).padStart(2, '0')}</span><div><p class="step__t">${s.t}</p><p class="step__d">${s.d}</p></div></li>`).join('')}
         </ol>
@@ -272,34 +284,48 @@ function processBlock(pre, { id = 'process', cta = true } = {}) {
         .join('')}
     </ol>
     ${cta ? `<div class="process__cta" data-reveal>
-      <p>Розповімо, як це працює саме для вашого авто та бюджету.</p>
-      <button class="btn btn--dark" type="button" data-lead data-lead-title="Авто під ключ" data-lead-context="Процес: хочу авто під ключ">Хочу авто під ключ ${ic('arrow')}</button>
+      <p>Розповімо, як це працює <b>саме для вашого авто та бюджету.</b></p>
+      <button class="btn btn--primary" type="button" data-lead data-lead-title="Авто під ключ" data-lead-context="Процес: хочу авто під ключ">Хочу авто під ключ ${ic('arrow')}</button>
     </div>` : ''}
   </div>
 </section>`;
 }
 
 function advantagesBlock(pre) {
+  const [first, ...rest] = advantages;
   return `<section class="sec adv" aria-labelledby="adv-title">
-  <div class="container adv__grid">
-    <div class="adv__head" data-reveal>
-      <p class="kicker">Наші переваги</p>
-      <h2 class="h2" id="adv-title">Чому SMART CENTRE обирають за рекомендацією</h2>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="sec__head sec__head--row" data-reveal>
+      <div>
+        <p class="kicker">Наші переваги</p>
+        <h2 class="h2" id="adv-title">Чому SMART CENTRE обирають <em>за рекомендацією</em></h2>
+      </div>
       <p class="lead-p">Великий вибір пригнаних авто з США та Європи з реальними пробігами та прозорою історією.</p>
-      <button class="btn btn--primary" type="button" data-lead data-lead-title="Отримати консультацію" data-lead-context="Переваги: консультація">Отримати консультацію ${ic('arrow')}</button>
     </div>
-    <ol class="adv__list">
-      ${advantages
+    <ul class="bento">
+      <li class="tile tile--feature" data-spot data-reveal>
+        <img src="${pre}assets/img/challenger.webp" alt="" width="956" height="512" loading="lazy" decoding="async">
+        <span class="ring-ic">${ic(first.i)}</span>
+        <h3 class="tile__t">${first.t}</h3>
+        <p class="tile__d">${first.d}</p>
+      </li>
+      ${rest
         .map(
-          (a, i) => `<li class="adv__item" data-reveal style="--d:${(i % 2) * 80}ms">
-        <span class="adv__n">${String(i + 1).padStart(2, '0')}</span>
-        <span class="adv__ic">${ic(a.i)}</span>
-        <h3 class="adv__t">${a.t}</h3>
-        <p class="adv__d">${a.d}</p>
+          (a, i) => `<li class="tile" data-spot data-reveal style="--d:${((i % 2) + 1) * 80}ms">
+        <span class="tile__n">${String(i + 2).padStart(2, '0')}</span>
+        <span class="ring-ic">${ic(a.i)}</span>
+        <h3 class="tile__t">${a.t}</h3>
+        <p class="tile__d">${a.d}</p>
       </li>`
         )
         .join('')}
-    </ol>
+      <li class="tile tile--cta" data-spot data-reveal style="--d:160ms">
+        <h3 class="tile__t">Розповімо про будь-яке авто та всі етапи покупки</h3>
+        <p class="tile__d">Залиште номер — менеджер передзвонить, уточнить побажання та запропонує варіанти.</p>
+        <button class="btn btn--primary" type="button" data-lead data-lead-title="Отримати консультацію" data-lead-context="Переваги: консультація">Отримати консультацію ${ic('arrow')}</button>
+      </li>
+    </ul>
   </div>
 </section>`;
 }
@@ -310,40 +336,48 @@ function servicesBlock(pre, { id = 'services', withCta = true } = {}) {
     <div class="sec__head sec__head--row" data-reveal>
       <div>
         <p class="kicker">Що ми пропонуємо</p>
-        <h2 class="h2" id="${id}-title">Повний спектр послуг для тих, хто шукає ідеальний транспорт</h2>
+        <h2 class="h2" id="${id}-title">Повний спектр послуг для тих, хто шукає <em>ідеальний транспорт</em></h2>
       </div>
       ${withCta ? `<a class="link-arrow" href="${pre}pid-zamovlennya/">Детальніше про пригін ${ic('arrow')}</a>` : ''}
     </div>
-    <div class="services__grid">
-      <figure class="services__media" data-reveal>
-        <img src="${pre}assets/img/ev.webp" alt="Електромобілі на майданчику SMART CENTRE" width="512" height="340" loading="lazy" decoding="async">
-      </figure>
-      <ul class="services__list">
-        ${services.map((s, i) => `<li class="svc" data-reveal style="--d:${i * 70}ms"><span class="svc__ic">${ic(s.i)}</span><div><h3 class="svc__t">${s.t}</h3><p class="svc__d">${s.d}</p></div></li>`).join('')}
-      </ul>
-    </div>
+    <ul class="svc-list">
+      ${services
+        .map(
+          (s, i) => `<li class="svc" data-reveal style="--d:${i * 70}ms">
+        <span class="svc__n">${String(i + 1).padStart(2, '0')}</span>
+        <span class="ring-ic">${ic(s.i)}</span>
+        <div class="svc__txt"><h3 class="svc__t">${s.t}</h3><p class="svc__d">${s.d}</p></div>
+        <button class="svc__go" type="button" data-lead data-lead-title="${esc(s.t)}" data-lead-context="Послуги: ${esc(s.t)}" aria-label="Залишити заявку: ${esc(s.t)}">${ic('arrow')}</button>
+      </li>`
+        )
+        .join('')}
+    </ul>
   </div>
 </section>`;
 }
 
 function contactsBlock(pre, { title = 'Приїжджайте на майданчик', h = 'h2', withForm = true, id = 'visit' } = {}) {
-  const maps = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(site.mapsQuery)}`;
+  const maps = `https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(site.mapsQuery)}`;
   return `<section class="sec visit" id="${id}" aria-labelledby="${id}-title">
   <div class="container visit__grid">
-    <div class="visit__info" data-reveal>
-      <p class="kicker">Київ · Велика Кільцева</p>
-      <${h} class="h2" id="${id}-title">${title}</${h}>
+    <div class="visit__card" data-reveal>
+      <img src="${pre}assets/img/lot.webp" alt="Майданчик SMART CENTRE у Києві з авто в наявності" width="720" height="480" loading="lazy" decoding="async">
+      <div>
+        <p class="kicker">Київ · Велика Кільцева</p>
+        <${h} class="h2" id="${id}-title">${title}</${h}>
+      </div>
       <ul class="visit__list">
-        <li>${ic('pin')}<div><strong>${site.city}, ${site.street}</strong><span>${site.addressNote}</span><a class="link-arrow" href="${maps}" target="_blank" rel="noopener">Прокласти маршрут ${ic('arrow')}</a></div></li>
+        <li>${ic('pin')}<div><strong>${site.city}, ${site.street}</strong><span>${site.addressNote}</span></div></li>
         <li>${ic('phone')}<div><a href="${site.phoneHref}" data-track="call"><strong>${site.phone}</strong></a><span>${site.support}</span></div></li>
         <li>${ic('mail')}<div><a href="mailto:${site.email}"><strong>${site.email}</strong></a><span>Пишіть нам будь-коли</span></div></li>
       </ul>
-      <div class="socials socials--lg">${socials()}</div>
+      <div class="visit__bottom">
+        <div class="socials">${socials()}</div>
+        <a class="btn btn--ghost" href="${maps}" target="_blank" rel="noopener">${ic('route')}Прокласти маршрут</a>
+      </div>
     </div>
-    <figure class="visit__media" data-reveal>
-      <img src="${pre}assets/img/lot.webp" alt="Майданчик SMART CENTRE у Києві з авто в наявності" width="720" height="480" loading="lazy" decoding="async">
-    </figure>
-    ${withForm ? `<div class="visit__form" data-reveal>
+    ${withForm ? `<div class="panel visit__form" data-reveal style="--d:100ms">
+      <p class="kicker">Зворотний дзвінок</p>
       <h3 class="visit__ft">Є запитання?</h3>
       <p class="visit__fd">Залиште номер — передзвонимо та відповімо.</p>
       ${leadForm({ pre, context: 'Блок контактів: є запитання', comment: true, commentLabel: 'Повідомлення', commentPh: 'Ваше запитання' })}
@@ -427,51 +461,46 @@ ${late(`<script src="${pre}assets/js/main.js?v=${V}" defer></script>`)}
 function home() {
   const pre = '';
   const featured = cars.slice(0, 8);
-  const heroIds = [891, 989, 968, 966, 996];
-  const heroCars = heroIds.map((id) => cars.find((c) => c.id === id)).filter(Boolean);
-  const slides = heroCars
-    .map(
-      (c, i) => `<div class="hero__slide${i === 0 ? ' is-active' : ''}" data-slide data-href="${carUrl(pre, c)}" data-title="${esc(c.title)}" data-meta="${c.year} · ${km(c.mileage)} · ${esc(c.fuel)}" data-price="${price(c.price)}">
-        <img ${i === 0 ? 'src' : 'data-src'}="${photo(pre, c, 0)}" ${i === 0 ? 'srcset' : 'data-srcset'}="${photo(pre, c, 0, 's')} 560w, ${photo(pre, c, 0)} 1000w" sizes="(min-width: 960px) 55vw, 100vw" alt="${esc(c.title)} ${c.year} на майданчику SMART CENTRE" width="1000" height="667" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async">
-      </div>`
-    )
-    .join('');
-  const c0 = heroCars[0];
+  // стрічка в hero: найяскравіші авто з наявності (за ціною), реальні фото
+  const reelCars = cars.slice().sort((a, b) => b.price - a.price).slice(0, 12);
+  const reelItem = (c, i, dup) => `<li><a class="reel__item" href="${carUrl(pre, c)}"${dup ? ' tabindex="-1"' : ''}>
+        <img src="${photo(pre, c, 0, 's')}" srcset="${photo(pre, c, 0, 's')} 560w, ${photo(pre, c, 0)} 1000w" sizes="(min-width: 1000px) 26vw, 260px" alt="${dup ? '' : `${esc(c.title)} ${c.year}`}" width="560" height="373" ${!dup && i < 4 ? (i === 0 ? 'fetchpriority="high"' : '') : 'loading="lazy"'} decoding="async">
+        <span class="reel__tag">В наявності</span>
+        <span class="reel__info"><span class="reel__name"><b>${esc(c.title)}</b><small>${c.year} · ${km(c.mileage)}</small></span><span class="reel__price">${price(c.price)}</span></span>
+      </a></li>`;
   const budgetOpts = [10000, 15000, 20000, 25000, 30000, 40000];
   const index = cars.map((c) => [c.make, c.price, c.fuel]);
 
   const body = `
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__bg" aria-hidden="true"></div>
-  <div class="container hero__grid">
+  ${mark('hero__mark mark--draw')}
+  <div class="container hero__top">
     <div class="hero__copy">
-      <p class="kicker hero__kicker">Обирай. Купуй. Керуй.</p>
-      <h1 class="hero__title" id="hero-title"><span class="hero__h-main">Авто з США та Європи</span> <span class="hero__h-sub">з реальним пробігом і прозорою історією</span></h1>
-      <p class="hero__lead">Привеземо під замовлення «під ключ» або оберіть серед ${carsWord(N)} в наявності в Києві. Готове авто на українській реєстрації — сів і поїхав.</p>
+      <p class="kicker hero__kicker" data-in>Обирай. Купуй. Керуй.</p>
+      <h1 class="hero__title" id="hero-title" data-in style="--d:.08s"><span class="hero__h-main">Авто з США та Європи</span> <span class="hero__h-sub">з реальним пробігом і прозорою історією</span></h1>
+    </div>
+    <div class="hero__side" data-in style="--d:.2s">
+      <p class="hero__lead">Привеземо під замовлення «під ключ» або оберіть серед <strong>${carsWord(N)} в наявності</strong> в Києві. Готове авто на українській реєстрації — сів і поїхав.</p>
       <div class="hero__actions">
         <button class="btn btn--primary btn--lg" type="button" data-lead data-lead-title="Підібрати авто під бюджет" data-lead-context="Hero: підібрати авто">Підібрати авто під бюджет ${ic('arrow')}</button>
         <a class="btn btn--ghost btn--lg" href="avto-v-nayavnosti/">Авто в наявності <span class="btn__badge">${N}</span></a>
       </div>
-      <ul class="hero__trust">
-        <li>${ic('shield')}Лише страхові та лізингові компанії</li>
-        <li>${ic('search')}Історія за кількома платними сервісами</li>
-        <li>${ic('key')}Під ключ — до української реєстрації</li>
-      </ul>
-    </div>
-    <div class="hero__visual" data-hero>
-      <div class="hero__frame">${slides}</div>
-      <a class="hero__car" href="${carUrl(pre, c0)}" data-hero-card>
-        <span class="hero__car-badge">В наявності</span>
-        <span class="hero__car-title" data-hc-title>${esc(c0.title)}</span>
-        <span class="hero__car-meta" data-hc-meta>${c0.year} · ${km(c0.mileage)} · ${esc(c0.fuel)}</span>
-        <span class="hero__car-price"><strong data-hc-price>${price(c0.price)}</strong>${ic('arrow')}</span>
-      </a>
-      <div class="hero__dots" role="tablist" aria-label="Авто на головному слайді">
-        ${heroCars.map((c, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-label="${esc(c.title)}" data-dot="${i}"></button>`).join('')}
-      </div>
     </div>
   </div>
   <div class="container">
+    <ul class="hero__trust" data-in style="--d:.3s">
+      <li>${ic('shield')}Лише страхові та лізингові компанії</li>
+      <li>${ic('search')}Історія за кількома платними сервісами</li>
+      <li>${ic('key')}Під ключ — до української реєстрації</li>
+    </ul>
+  </div>
+  <div class="reel" data-reel data-in style="--d:.4s" role="region" aria-label="Авто в наявності — стрічка">
+    <div class="reel__track">
+      <ul class="reel__list">${reelCars.map((c, i) => reelItem(c, i, false)).join('')}</ul>
+      <ul class="reel__list" aria-hidden="true">${reelCars.map((c, i) => reelItem(c, i, true)).join('')}</ul>
+    </div>
+  </div>
+  <div class="container qs-wrap">
     <form class="qs" action="avto-v-nayavnosti/" method="get" data-qs>
       <p class="qs__title">${ic('search')}Швидкий пошук</p>
       <label class="qs__field"><span>Марка</span>
@@ -489,26 +518,46 @@ function home() {
   </div>
 </section>
 
-<section class="sec paths" aria-label="Два способи купити авто">
-  <div class="container paths__grid">
-    <a class="path" href="avto-v-nayavnosti/" data-reveal>
-      <img src="assets/img/lot.webp" alt="Авто в наявності на майданчику SMART CENTRE" width="720" height="480" loading="lazy" decoding="async">
-      <div class="path__body">
-        <span class="path__n">${String(N).padStart(2, '0')}<small>авто зараз</small></span>
-        <h2 class="path__t">Авто в наявності</h2>
-        <p class="path__d">Перевірені авто на майданчику в Києві від ${price(minPrice)}. Приїжджайте на огляд — або доставимо у ваше місто.</p>
-        <span class="link-arrow">Дивитися каталог ${ic('arrow')}</span>
+<section class="stats" aria-label="SMART CENTRE у цифрах">
+  <div class="container stats__grid">
+    <div class="stat" data-reveal><p class="stat__n"><span data-count-to="${N}">${N}</span></p><p class="stat__l">авто в наявності на майданчику в Києві</p></div>
+    <div class="stat" data-reveal style="--d:80ms"><p class="stat__n"><small>від</small><span data-count-to="${minPrice}" data-prefix="$">${price(minPrice)}</span></p><p class="stat__l">ціна перевіреного авто в наявності</p></div>
+    <div class="stat" data-reveal style="--d:160ms"><p class="stat__n"><span data-count-to="${makes.length}">${makes.length}</span></p><p class="stat__l">марок у наявності — від ${esc(makes[0])} до ${esc(makes[makes.length - 1])}</p></div>
+    <div class="stat" data-reveal style="--d:240ms"><p class="stat__n"><span data-count-to="9">9</span></p><p class="stat__l">етапів «під ключ» — від підбору до реєстрації</p></div>
+  </div>
+</section>
+
+<section class="sec paths" aria-labelledby="paths-title">
+  <div class="container">
+    <div class="sec__head sec__head--row" data-reveal>
+      <div>
+        <p class="kicker">Два шляхи до вашого авто</p>
+        <h2 class="h2" id="paths-title">Оберіть готове — або замовте <em>своє</em></h2>
       </div>
-    </a>
-    <a class="path path--alt" href="pid-zamovlennya/" data-reveal style="--d:90ms">
-      <img src="assets/img/logistics.webp" alt="Авто з США в морському порту перед доставкою" width="720" height="480" loading="lazy" decoding="async">
-      <div class="path__body">
-        <span class="path__n">US<small>+ Європа</small></span>
-        <h2 class="path__t">Авто під замовлення</h2>
-        <p class="path__d">Підберемо, перевіримо та привеземо авто з США чи Європи у ваш бюджет — від пошуку до української реєстрації.</p>
-        <span class="link-arrow">Як це працює ${ic('arrow')}</span>
-      </div>
-    </a>
+      <p class="lead-p">Перевірені авто на майданчику в Києві або пригін з США та Європи під ключ — у ваш бюджет.</p>
+    </div>
+    <div class="paths__grid">
+      <a class="path" href="avto-v-nayavnosti/" data-reveal>
+        <img src="assets/img/lot.webp" alt="Авто в наявності на майданчику SMART CENTRE" width="720" height="480" loading="lazy" decoding="async">
+        <span class="path__top"><span class="path__chip">${ic('pin')}Київ, ${site.street}</span><span class="path__go">${ic('arrow-ur')}</span></span>
+        <span class="path__body">
+          <span class="path__n">${String(N).padStart(2, '0')}<small>авто зараз</small></span>
+          <span class="path__t">Авто в наявності</span>
+          <span class="path__d">Перевірені авто на майданчику в Києві від ${price(minPrice)}. Приїжджайте на огляд — або доставимо у ваше місто.</span>
+          <span class="link-arrow">Дивитися каталог ${ic('arrow')}</span>
+        </span>
+      </a>
+      <a class="path" href="pid-zamovlennya/" data-reveal style="--d:110ms">
+        <img src="assets/img/logistics.webp" alt="Авто з США в морському порту перед доставкою" width="720" height="480" loading="lazy" decoding="async">
+        <span class="path__top"><span class="path__chip">${ic('ship')}США → Клайпеда</span><span class="path__go">${ic('arrow-ur')}</span></span>
+        <span class="path__body">
+          <span class="path__n">US<small>+ Європа</small></span>
+          <span class="path__t">Авто під замовлення</span>
+          <span class="path__d">Підберемо, перевіримо та привеземо авто з США чи Європи у ваш бюджет — від пошуку до української реєстрації.</span>
+          <span class="link-arrow">Як це працює ${ic('arrow')}</span>
+        </span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -517,7 +566,7 @@ function home() {
     <div class="sec__head sec__head--row" data-reveal>
       <div>
         <p class="kicker">Свіжі надходження</p>
-        <h2 class="h2" id="stock-title">Готові до огляду вже зараз</h2>
+        <h2 class="h2" id="stock-title">Готові до огляду <em>вже зараз</em></h2>
       </div>
       <a class="link-arrow" href="avto-v-nayavnosti/">Усі ${carsWord(N)} ${ic('arrow')}</a>
     </div>
@@ -535,21 +584,26 @@ ${processBlock(pre)}
 ${servicesBlock(pre)}
 
 <section class="sec quiz-sec" id="pidbir" aria-labelledby="quiz-title">
+  <div class="glow" aria-hidden="true"></div>
   <div class="container quiz-sec__grid">
     <div class="quiz-sec__copy" data-reveal>
       <p class="kicker">Підбір за 3 кроки</p>
-      <h2 class="h2" id="quiz-title">Підберемо авто під ваш бюджет</h2>
+      <h2 class="h2" id="quiz-title">Підберемо авто <em>під ваш бюджет</em></h2>
       <p class="lead-p">Відповідайте на два запитання — менеджер підготує варіанти з наявності або під замовлення та передзвонить.</p>
       <ul class="checks">
         <li>${ic('check')}Повне дефектування й кошторис ремонту</li>
         <li>${ic('check')}Перевірка історії за кількома сервісами</li>
         <li>${ic('check')}Аналіз цін і підбір у ваш бюджет</li>
       </ul>
+      <a class="person quiz-sec__call" href="${site.phoneHref}" data-track="call">
+        <span class="person__ic">${ic('phone')}</span>
+        <span><small>Швидше телефоном</small><em>${site.phone}</em></span>
+      </a>
     </div>
-    <form class="quiz" data-quiz data-lead-form novalidate data-reveal>
+    <form class="quiz" data-quiz data-lead-form novalidate data-reveal style="--d:100ms">
       <input type="hidden" name="context" value="Квіз: підбір авто">
+      <div class="quiz__top"><p class="quiz__step-n" data-quiz-n>Крок 1 / 3</p></div>
       <div class="quiz__progress" aria-hidden="true"><span data-quiz-bar></span></div>
-      <p class="quiz__step-n" data-quiz-n>Крок 1 / 3</p>
       <fieldset class="quiz__step is-active" data-step>
         <legend class="quiz__q">Що вас цікавить?</legend>
         <div class="opts">
@@ -608,16 +662,17 @@ function catalog() {
   const priceSteps = [5000, 10000, 15000, 20000, 25000, 30000, 40000, 50000];
   const body = `
 <section class="phead">
+  ${mark('mark--draw')}
   <div class="container">
     ${breadcrumbs(pre, [{ label: 'Авто в наявності' }])}
     <div class="phead__row">
       <div>
-        <h1 class="h1">Авто в наявності</h1>
+        <h1 class="h1">Авто <em>в наявності</em></h1>
         <p class="phead__sub">${carsWord(N)} на майданчику в Києві — приїжджайте на огляд або замовте доставку у ваше місто.</p>
       </div>
       <a class="phead__aside" href="${pre}pid-zamovlennya/">
-        <span>Немає потрібного авто?</span>
-        <strong>Привеземо під замовлення ${ic('arrow')}</strong>
+        <span class="ring-ic">${ic('ship')}</span>
+        <span><small>Немає потрібного авто?</small><strong>Привеземо під замовлення ${ic('arrow')}</strong></span>
       </a>
     </div>
   </div>
@@ -699,6 +754,7 @@ function catalog() {
 </section>
 
 <section class="sec cta-band" aria-labelledby="cta-order-title">
+  <div class="glow" aria-hidden="true"></div>
   <div class="container cta-band__grid">
     <div data-reveal>
       <p class="kicker">Під замовлення</p>
@@ -781,8 +837,8 @@ function carPage(c) {
         <div class="buy" data-buy>
           <p class="buy__badge">${ic('check')}В наявності · Київ</p>
           <h1 class="buy__title">${esc(c.title)}</h1>
-          <p class="buy__meta">${c.year} · ${km(c.mileage)} · ${esc(c.fuel)} · ${esc(c.transmission)}</p>
-          <p class="buy__price">${price(c.price)}</p>
+          <p class="buy__meta"><span>${c.year}</span><span>${km(c.mileage)}</span><span>${esc(c.fuel)}</span><span>${esc(c.transmission)}</span></p>
+          <p class="buy__price"><small>Ціна</small><strong>${price(c.price)}</strong></p>
           <div class="buy__actions">
             <button class="btn btn--primary btn--lg btn--block" type="button" data-lead data-lead-title="Купити ${esc(c.title)}" data-lead-context="Авто: купити" data-car="${esc(carStr)}">Купити це авто ${ic('arrow')}</button>
             <button class="btn btn--ghost btn--block" type="button" data-lead data-lead-title="Записатися на огляд" data-lead-context="Авто: огляд" data-car="${esc(carStr)}">${ic('calendar')}Записатися на огляд</button>
@@ -823,7 +879,7 @@ function carPage(c) {
 <section class="sec similar" aria-labelledby="sim-title">
   <div class="container">
     <div class="sec__head sec__head--row">
-      <div><p class="kicker">Ще варіанти</p><h2 class="h2" id="sim-title">Схожі авто в наявності</h2></div>
+      <div><p class="kicker">Ще варіанти</p><h2 class="h2" id="sim-title">Схожі авто <em>в наявності</em></h2></div>
       <a class="link-arrow" href="${pre}avto-v-nayavnosti/">Весь каталог ${ic('arrow')}</a>
     </div>
     <div class="grid-cards grid-cards--rail">${similar.map((x) => carCard(x, pre)).join('')}</div>
@@ -885,6 +941,7 @@ function orderPage() {
   const orderFaq = faq.filter((_, i) => [0, 1, 2, 3, 5, 7].includes(i));
   const body = `
 <section class="phero">
+  ${mark('mark--draw')}
   <div class="container phero__grid">
     <div class="phero__copy">
       ${breadcrumbs(pre, [{ label: 'Під замовлення' }])}
@@ -898,14 +955,15 @@ function orderPage() {
     </div>
     <figure class="phero__media">
       <img src="${pre}assets/img/logistics.webp" alt="Авто з США в порту перед відправкою морем" width="720" height="480" fetchpriority="high" decoding="async">
+      <figcaption>${ic('ship')}<span>Доставка в порт США → морем у Клайпеду → розмитнення</span></figcaption>
     </figure>
   </div>
   <div class="container">
     <ul class="facts">
-      <li>${ic('shield')}<span><strong>Страхові та лізингові</strong>Купуємо тільки в них</span></li>
-      <li>${ic('search')}<span><strong>Кілька сервісів</strong>Перевірка повної історії</span></li>
-      <li>${ic('ship')}<span><strong>США → Клайпеда</strong>Трансатлантична логістика</span></li>
-      <li>${ic('key')}<span><strong>Українська реєстрація</strong>Сів і поїхав</span></li>
+      <li><span class="ring-ic">${ic('shield')}</span><span><strong>Страхові та лізингові</strong>Купуємо тільки в них</span></li>
+      <li><span class="ring-ic">${ic('search')}</span><span><strong>Кілька сервісів</strong>Перевірка повної історії</span></li>
+      <li><span class="ring-ic">${ic('ship')}</span><span><strong>США → Клайпеда</strong>Трансатлантична логістика</span></li>
+      <li><span class="ring-ic">${ic('key')}</span><span><strong>Українська реєстрація</strong>Сів і поїхав</span></li>
     </ul>
   </div>
 </section>
@@ -915,9 +973,10 @@ ${processBlock(pre, { id: 'etapy', cta: false })}
 ${advantagesBlock(pre)}
 
 <section class="sec cta-band" id="order-form" aria-labelledby="order-form-title">
+  <div class="glow" aria-hidden="true"></div>
   <div class="container cta-band__grid">
     <div data-reveal>
-      <p class="kicker">Безкоштовна консультація</p>
+      <p class="kicker">Консультація</p>
       <h2 class="h2" id="order-form-title">Розкажіть, яке авто шукаєте — ми підберемо варіанти</h2>
       <p class="lead-p">Фахівці SMART CENTRE зроблять повне дефектування та кошторис, щоб обрати найкраще авто саме у ваш бюджет.</p>
       <ul class="checks">
@@ -969,6 +1028,7 @@ function partnersPage() {
   ];
   const body = `
 <section class="phero">
+  ${mark('mark--draw')}
   <div class="container phero__grid">
     <div class="phero__copy">
       ${breadcrumbs(pre, [{ label: 'Партнерам' }])}
@@ -1038,6 +1098,7 @@ function partnersPage() {
 </section>
 
 <section class="sec cta-band" id="partner-form" aria-labelledby="pf-title">
+  <div class="glow" aria-hidden="true"></div>
   <div class="container cta-band__grid">
     <div data-reveal>
       <p class="kicker">Стати партнером</p>
@@ -1071,9 +1132,10 @@ function contactsPage() {
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&amp;output=embed`;
   const body = `
 <section class="phead">
+  ${mark('mark--draw')}
   <div class="container">
     ${breadcrumbs(pre, [{ label: 'Контакти' }])}
-    <h1 class="h1">Контакти</h1>
+    <h1 class="h1">Зв'яжіться <em>з нами</em></h1>
     <p class="phead__sub">${site.support}.</p>
   </div>
 </section>

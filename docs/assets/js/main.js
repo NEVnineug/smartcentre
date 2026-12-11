@@ -233,38 +233,56 @@
     if (btn) { e.preventDefault(); openModal(btn); }
   });
 
-  /* ---------- hero slideshow ---------- */
-  const hero = $('[data-hero]');
-  if (hero) {
-    const slides = $$('[data-slide]', hero);
-    const dots = $$('[data-dot]', hero);
-    const card = $('[data-hero-card]', hero);
-    let i = 0, timer = null;
-    const hydrate = (img) => {
-      if (img && img.dataset.src) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; delete img.dataset.src; delete img.dataset.srcset; }
-    };
-    const show = (n) => {
-      slides[i].classList.remove('is-active');
-      dots[i] && dots[i].setAttribute('aria-selected', 'false');
-      i = (n + slides.length) % slides.length;
-      const s = slides[i];
-      hydrate($('img', s));
-      s.classList.add('is-active');
-      dots[i] && dots[i].setAttribute('aria-selected', 'true');
-      card.href = s.dataset.href;
-      $('[data-hc-title]', card).textContent = s.dataset.title;
-      $('[data-hc-meta]', card).textContent = s.dataset.meta;
-      $('[data-hc-price]', card).textContent = s.dataset.price;
-    };
-    const play = () => { if (reduced || slides.length < 2) return; stop(); timer = setInterval(() => show(i + 1), 5500); };
-    const stop = () => timer && clearInterval(timer);
-    dots.forEach((dot, n) => dot.addEventListener('click', () => { show(n); play(); }));
-    hero.addEventListener('mouseenter', stop);
-    hero.addEventListener('mouseleave', play);
-    // решта слайдів підвантажується після завантаження сторінки, щоб не гальмувати перший екран
-    const start = () => setTimeout(() => { slides.forEach((s) => hydrate($('img', s))); play(); }, 1500);
-    if (d.readyState === 'complete') start(); else window.addEventListener('load', start);
-    d.addEventListener('visibilitychange', () => (d.hidden ? stop() : play()));
+  /* ---------- hero reel: пауза, коли стрічка поза екраном ---------- */
+  const reel = $('[data-reel]');
+  if (reel && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => reel.classList.toggle('is-off', !en.isIntersecting)).observe(reel);
+  }
+
+  /* ---------- spotlight за курсором (картки, плитки) ---------- */
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine) {
+    d.addEventListener('pointermove', (e) => {
+      const el = e.target.closest && e.target.closest('[data-spot]');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+    // друге фото авто при наведенні — підвантажується лише на першому hover
+    d.addEventListener('pointerover', (e) => {
+      const media = e.target.closest && e.target.closest('.card__media[data-alt]');
+      if (!media || media.dataset.altLoaded) return;
+      media.dataset.altLoaded = '1';
+      const im = new Image();
+      im.className = 'card__alt';
+      im.alt = '';
+      im.decoding = 'async';
+      im.onload = () => requestAnimationFrame(() => im.classList.add('is-ready'));
+      im.src = media.dataset.alt;
+      media.insertBefore(im, media.querySelector('.card__badges'));
+    });
+  }
+
+  /* ---------- лічильники ---------- */
+  const counters = $$('[data-count-to]');
+  if (counters.length && 'IntersectionObserver' in window && !reduced) {
+    const fmtN = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const cio = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      cio.unobserve(en.target);
+      const el = en.target;
+      const to = +el.dataset.countTo;
+      const pre = el.dataset.prefix || '';
+      const t0 = performance.now();
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / 1400);
+        el.textContent = pre + fmtN(Math.round(to * (1 - Math.pow(1 - k, 4))));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.6 });
+    counters.forEach((el) => { el.textContent = (el.dataset.prefix || '') + '0'; cio.observe(el); });
   }
 
   /* ---------- quick search (головна) ---------- */

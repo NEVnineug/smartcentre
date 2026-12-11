@@ -2,6 +2,7 @@
 const s = (d) => d;
 export const icons = {
   arrow: s('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  'arrow-ur': s('<path d="M7 17L17 7M8.5 7H17v8.5"/>'),
   'arrow-left': s('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
   chevron: s('<path d="M6 9l6 6 6-6"/>'),
   'chevron-r': s('<path d="M9 6l6 6-6 6"/>'),
@@ -51,8 +52,8 @@ export const icons = {
 };
 
 export function sprite() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">${Object.entries(icons)
-    .map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${v}</symbol>`)
+  return `<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a00"/><stop offset=".45" stop-color="#fdf0ad"/><stop offset="1" stop-color="#bf8337" stop-opacity=".2"/></linearGradient><linearGradient id="g-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${Object.entries(icons)
+    .map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor">${v}</symbol>`)
     .join('')}</svg>`;
 }
 
